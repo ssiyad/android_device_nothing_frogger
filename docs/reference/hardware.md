@@ -17,6 +17,33 @@
 The fingerprint must match a real Nothing build. An invented-but-consistent value
 is worse than a stale one.
 
+### The name the device shows
+
+Every name another device or the user sees is `Nothing Phone (4a)`. The model
+stays `A069`, as on stock: the fingerprint, Play and key attestation identify
+the device by it.
+
+| Where | Set by | Default without it |
+|---|---|---|
+| Settings > About phone > Device name | `def_device_name_simple` in `FroggerSettingsProviderOverlay` | `Build.MODEL` |
+| Bluetooth | `bluetooth.device.default_name` in `system_ext.prop` | `ro.product.model` (`A069`) |
+| USB product string | `vendor.usb.product_string` in `init.frogger.hw.rc` | stock: `VOLCANO-QRD` plus chip ID and serial |
+| Hotspot SSID | `wifi_tether_configure_ssid_default` in `FroggerWifiOverlay`, then `_` and 4 random digits | `AndroidAP_` and 4 random digits |
+| Wi-Fi Direct | `config_wifiP2pDeviceNamePrefix` in `FroggerWifiOverlay`, then 4 random characters | `Android_` and 4 random characters |
+
+During wired Android Auto, a car shows the USB product string, and it shows the
+Bluetooth name when it pairs. Stock sends `VOLCANO-QRD...` over USB and the
+marketing name over Bluetooth. A Phone (3a) Pro owner reported wired Android
+Auto failing while the car showed `VOLCANO-QRD`
+(<https://nothing.community/d/29681>). It is not proven that the name caused
+the failure.
+
+**The device name and the Bluetooth name are kept after the first boot.**
+SettingsProvider writes `DEVICE_NAME` once, and the Bluetooth stack saves its
+name in `bt_config.conf`. A device that has booted an older build keeps the old
+names. Set Settings > About phone > Device name once: that writes the device
+name, the Bluetooth name and the hotspot SSID together.
+
 ## SoC
 
 `ro.soc.model=SM7635`, `ro.board.platform=volcano`, soc_id 636,

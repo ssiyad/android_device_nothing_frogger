@@ -40,4 +40,8 @@
 
     <!-- Do not translate. Default access point SSID used for tethering -->
     <string translatable="false" name="wifi_tether_configure_ssid_default">Nothing Phone (4a)</string>
+
+    <!-- Wi-Fi Direct name before its 4 random characters, in the same form as
+         the hotspot SSID above -->
+    <string translatable="false" name="config_wifiP2pDeviceNamePrefix">Nothing Phone (4a)_</string>
 </resources>

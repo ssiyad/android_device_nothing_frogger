@@ -4,7 +4,7 @@
     <string name="def_device_name">Nothing Phone (4a)</string>
 
     <!-- Default for Settings.Global.DEVICE_NAME $1=MODEL-->
-    <string name="def_device_name_simple">Phone (4a)</string>
+    <string name="def_device_name_simple">Nothing Phone (4a)</string>
 
     <!-- Set the automatic brightness mode on by default -->
     <bool name="def_screen_brightness_automatic_mode">true</bool>
