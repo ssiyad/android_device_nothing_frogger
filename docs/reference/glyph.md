@@ -228,6 +228,27 @@ before the user has unlocked once. The clock app is not direct-boot aware
 either, so its resources are asked for until they answer rather than once at
 construction, which would fail on every boot and leave the countdown inert.
 
+## Nothing X
+
+`NothingXRemover` uninstalls `com.nothing.smartcenter`, Nothing's companion
+app for earbuds, whenever it is installed. It has nothing to do with the strip.
+
+The ROM does not ship the app. The build reports a Nothing A069, so Play
+installs the app again after every update, and nothing in the build can stop
+Play from doing that. The app is removed instead: once when the process starts,
+for an install made while the process was down, and on every `PACKAGE_ADDED`
+for any user after that.
+
+The remover is in this app because the process is persistent and runs as
+system. `DeletePackageHelper.isCallerAllowedToSilentlyUninstall` lets uid 1000
+uninstall without a confirmation dialog. The system uid holds
+`DELETE_PACKAGES` and `INTERACT_ACROSS_USERS_FULL` without asking, so the
+manifest and the privapp allowlist do not change. The result is logged under the
+`Glyph` tag as `Removed com.nothing.smartcenter`.
+
+If Play tries again, the app is installed and removed again. The download is
+wasted, but the app does not stay.
+
 ## Dead ends
 
 **Loudness as the height of the column, and a spectrum across the six

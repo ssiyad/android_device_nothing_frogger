@@ -20,6 +20,7 @@ public final class GlyphApplication extends Application {
     private CaptureIndicator mCaptureIndicator;
     private NotificationIndicator mNotificationIndicator;
     private ChargeStatus mChargeStatus;
+    private NothingXRemover mNothingXRemover;
 
     @Override
     public void onCreate() {
@@ -51,6 +52,9 @@ public final class GlyphApplication extends Application {
 
         mChargeStatus = new ChargeStatus(this, handler);
         mGate.addFaceDownListener(mChargeStatus);
+
+        mNothingXRemover = new NothingXRemover(this, handler);
+        mNothingXRemover.register();
 
         // Registered last, so nothing is told the state before it can act on it.
         mGate.register();
